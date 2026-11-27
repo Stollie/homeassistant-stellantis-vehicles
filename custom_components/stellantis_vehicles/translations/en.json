@@ -12,9 +12,10 @@
         }
       },
       "oauth_mode": {
-        "description": "To authenticate your account, a remote service is used that does not store your credentials in any way, alternatively you can use the manual method",
+        "description": "To authenticate your account, a remote service is used that does not store your credentials in any way. Alternatively you can use the manual method, or log in in your own browser with the [Login Helper browser extension]({oauth_extension_link})",
         "data": {
-          "oauth_manual_mode": "Use the manual method"
+          "oauth_manual_mode": "Use the manual method",
+          "oauth_extension_mode": "Use the Login Helper browser extension"
         }
       },
       "oauth_remote": {
@@ -30,6 +31,9 @@
         "data": {
           "oauth_code": "OAuth code"
         }
+      },
+      "oauth_extension": {
+        "description": "A new browser tab opens with the login page. Log in and click the last confirm button: the [Login Helper browser extension]({oauth_extension_link}) sends the login back to Home Assistant and this dialog continues by itself.\n\nThe extension must be installed in this browser."
       },
       "get_access_token": {
         "description": "**Authentication completed**.\nTo use remote commands, check the option below and complete the OTP step",

@@ -12,9 +12,10 @@
         }
       },
       "oauth_mode": {
-        "description": "Om uw account te verifiëren, wordt een externe service gebruikt die uw inloggegevens op geen enkele manier opslaat. U kunt ook de handmatige methode gebruiken.",
+        "description": "Om uw account te verifiëren, wordt een externe service gebruikt die uw inloggegevens op geen enkele manier opslaat. U kunt ook de handmatige methode gebruiken, of inloggen in uw eigen browser met de [Login Helper browserextensie]({oauth_extension_link})",
         "data": {
-          "oauth_manual_mode": "Gebruik de manuele methode"
+          "oauth_manual_mode": "Gebruik de manuele methode",
+          "oauth_extension_mode": "Gebruik de Login Helper browserextensie"
         }
       },
       "oauth_remote": {
@@ -29,6 +30,9 @@
         "data": {
           "oauth_code": "OAuth code"
         }
+      },
+      "oauth_extension": {
+        "description": "Er opent een nieuw browsertabblad met de inlogpagina. Log in en klik op de laatste bevestigingsknop: de [Login Helper browserextensie]({oauth_extension_link}) stuurt de login terug naar Home Assistant en dit venster gaat vanzelf verder.\n\nDe extensie moet in deze browser geïnstalleerd zijn."
       },
       "get_access_token": {
         "description": "**Authenticatie succesvol!**\nOm opdrachten te verzenden, vink de optie hieronde aan en vervolledige de OTP stap",

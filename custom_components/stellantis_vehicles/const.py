@@ -43,6 +43,7 @@ CLIENT_SPECIFIC_ENTITIES = {
 FIELD_MOBILE_APP = "mobile_app"
 FIELD_COUNTRY_CODE = "country_code"
 FIELD_OAUTH_MANUAL_MODE = "oauth_manual_mode"
+FIELD_OAUTH_EXTENSION_MODE = "oauth_extension_mode"
 FIELD_OAUTH_CODE = "oauth_code"
 FIELD_OAUTH_CODE_URL = "oauth_code_url"
 FIELD_REMOTE_COMMANDS = "remote_commands"
@@ -422,6 +423,7 @@ BINARY_SENSORS_DEFAULT = {
 }
 
 TRANSLATION_PLACEHOLDERS = {
+    "oauth_extension_link": "https://github.com/andreadegiovine/homeassistant-stellantis-vehicles?tab=readme-ov-file#browser-extension-login",
     "oauth_remote_link": "https://github.com/andreadegiovine/homeassistant-stellantis-vehicles-worker-v2",
     "oauth_token_doc_link": "https://github.com/andreadegiovine/homeassistant-stellantis-vehicles?tab=readme-ov-file#oauth2-code",
     "otp_nokmaxnbtools_doc_link": "https://github.com/andreadegiovine/homeassistant-stellantis-vehicles?tab=readme-ov-file#otp-error---nokmaxnbtools"

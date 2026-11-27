@@ -33,6 +33,18 @@
 
 </details>
 
+## Browser extension login
+
+For the Stellantis brands (Peugeot, Citroën, DS, Opel, Vauxhall), the login ends with a redirect to the mobile app, which a desktop browser cannot open. Besides the remote service and the manual method, you can log in in your own browser with the **Stellantis Vehicles Login Helper** browser extension. Your password does not leave your browser, and no external service is used.
+
+1. Install the Login Helper extension in your desktop browser (Firefox, Chrome or Edge).
+2. In the integration setup, check **Use the Login Helper browser extension**.
+3. A new tab opens with the login page. Log in and click the last confirm button.
+4. The first time, the extension asks whether it may send the login to your Home Assistant address. Only approve your own Home Assistant.
+5. The tab shows "Login complete" and the setup dialog continues by itself.
+
+The extension only has access to the login pages of the brands. It works in the browser that you use for Home Assistant; mobile browsers and the Home Assistant mobile apps do not support extensions.
+
 ## Screenshot
 ### Entities
 ![Controls](./images/controls.png)

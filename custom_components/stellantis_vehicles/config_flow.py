@@ -12,6 +12,13 @@ from homeassistant.const import (
 )
 
 from .utils import extract_oauth_code, get_datetime, log_call
+from .oauth_extension import (
+    FLOW_INPUT_CODE,
+    async_add_pending_flow,
+    async_register_views,
+    async_remove_pending_flow,
+    start_url
+)
 from .client.psa.client import StellantisOauth
 from .client.leapmotor.client import LeapmotorVehicles
 from .client.leapmotor.api import LeapmotorAuthError, LeapmotorCertificateError
@@ -21,6 +28,7 @@ from .const import (
     FIELD_MOBILE_APP,
     FIELD_COUNTRY_CODE,
     FIELD_OAUTH_MANUAL_MODE,
+    FIELD_OAUTH_EXTENSION_MODE,
     FIELD_OAUTH_CODE,
     FIELD_OAUTH_CODE_URL,
     FIELD_REMOTE_COMMANDS,
@@ -58,7 +66,8 @@ def COUNTRY_SCHEMA(mobile_app):
     })
 
 OAUTH_MODE_SCHEMA = vol.Schema({
-        vol.Required(FIELD_OAUTH_MANUAL_MODE, default=False): bool
+        vol.Required(FIELD_OAUTH_MANUAL_MODE, default=False): bool,
+        vol.Required(FIELD_OAUTH_EXTENSION_MODE, default=False): bool
 })
 
 OAUTH_MANUAL_SCHEMA = vol.Schema({
@@ -206,11 +215,14 @@ class StellantisVehiclesConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is None:
             errors = self.errors
             self.errors = {}
-            return self.async_show_form(step_id="oauth_mode", data_schema=OAUTH_MODE_SCHEMA, errors=errors)
+            return self.async_show_form(step_id="oauth_mode", data_schema=OAUTH_MODE_SCHEMA, errors=errors, description_placeholders=TRANSLATION_PLACEHOLDERS)
 
         await self.init_translations()
         self.stellantis = StellantisOauth(self.hass)
         self.stellantis.set_mobile_app(self.data[FIELD_MOBILE_APP], self.data[FIELD_COUNTRY_CODE])
+
+        if user_input.get(FIELD_OAUTH_EXTENSION_MODE):
+            return await self.async_step_oauth_extension()
 
         if user_input[FIELD_OAUTH_MANUAL_MODE]:
             return await self.async_step_oauth_manual()
@@ -248,6 +260,23 @@ class StellantisVehiclesConfigFlow(ConfigFlow, domain=DOMAIN):
 
         self.stellantis.save_config({"oauth_code": extract_oauth_code(user_input[FIELD_OAUTH_CODE])})
         return await self.async_step_get_access_token()
+
+
+    async def async_step_oauth_extension(self, user_input=None):
+        """ Login in the browser; the Login Helper extension hands the code back (see oauth_extension.py). """
+        if user_input is None:
+            async_register_views(self.hass)
+            async_add_pending_flow(self.hass, self.flow_id, self.stellantis.get_oauth_url())
+            return self.async_external_step(step_id="oauth_extension", url=start_url(self.flow_id), description_placeholders=TRANSLATION_PLACEHOLDERS)
+
+        async_remove_pending_flow(self.hass, self.flow_id)
+        self.stellantis.save_config({"oauth_code": extract_oauth_code(user_input[FLOW_INPUT_CODE])})
+        return self.async_external_step_done(next_step_id="get_access_token")
+
+
+    def async_remove(self) -> None:
+        """ The flow was closed: its login link must stop working. """
+        async_remove_pending_flow(self.hass, self.flow_id)
 
 
     async def async_step_get_access_token(self, user_input=None):
